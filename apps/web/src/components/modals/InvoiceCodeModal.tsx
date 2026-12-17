@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AlertCircle, QrCode } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import api from "@/lib/api";
 import { getApiErrorMessage } from "@/utils/apiError";
 
@@ -76,6 +76,9 @@ export function InvoiceCodeModal({ isOpen, onClose, onSuccess, onError }: Invoic
                             <span>Inserir Código da Nota Fiscal</span>
                         </div>
                     </DialogTitle>
+                    <DialogDescription>
+                        Informe a chave de acesso de 44 dígitos ou o conteúdo do QR Code da NFC-e.
+                    </DialogDescription>
                 </DialogHeader>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
