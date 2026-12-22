@@ -2,6 +2,18 @@
 
 Todas as alterações relevantes do frontend são registradas neste arquivo.
 
+## [3.5.0](https://github.com/stylbandeira/oiai-platform/compare/web-v3.4.2...web-v3.5.0) (2026-12-22)
+
+
+### Features
+
+* add link sending invoice ([2c34fa1](https://github.com/stylbandeira/oiai-platform/commit/2c34fa1ec5ceb96295127ad425605c8377f493de))
+
+
+### Bug Fixes
+
+* correct accessibility warning on Invoice Modal ([39a11de](https://github.com/stylbandeira/oiai-platform/commit/39a11de6d65c6dd617725fba32b746c4a2977863))
+
 ## [3.4.2](https://github.com/stylbandeira/oiai-platform/compare/web-v3.4.1...web-v3.4.2) (2026-11-07)
 
 
