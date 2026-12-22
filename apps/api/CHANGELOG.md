@@ -2,6 +2,13 @@
 
 Todas as alterações relevantes da API são registradas neste arquivo.
 
+## [3.5.0](https://github.com/stylbandeira/oiai-platform/compare/api-v3.4.3...api-v3.5.0) (2026-12-22)
+
+
+### Features
+
+* add link sending invoice ([2c34fa1](https://github.com/stylbandeira/oiai-platform/commit/2c34fa1ec5ceb96295127ad425605c8377f493de))
+
 ## [3.4.3](https://github.com/stylbandeira/oiai-platform/compare/api-v3.4.2...api-v3.4.3) (2026-11-09)
 
 
