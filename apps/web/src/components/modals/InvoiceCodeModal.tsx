@@ -33,9 +33,11 @@ export function InvoiceCodeModal({ isOpen, onClose, onSuccess, onError }: Invoic
         setError(null);
 
         try {
-            const response = await api.post('/invoice/process', {
-                invoice_code: code.trim()
-            });
+            const value = code.trim();
+            const payload = /^https?:\/\//i.test(value)
+                ? { qr_code_data: value }
+                : { invoice_code: value };
+            const response = await api.post('/invoice/process', payload);
 
             if (onSuccess) {
                 onSuccess(response.data);
@@ -77,25 +79,25 @@ export function InvoiceCodeModal({ isOpen, onClose, onSuccess, onError }: Invoic
                         </div>
                     </DialogTitle>
                     <DialogDescription>
-                        Informe a chave de acesso de 44 dígitos ou o conteúdo do QR Code da NFC-e.
+                        Informe a chave de acesso de 44 dígitos ou cole a URL completa do QR Code da NFC-e.
                     </DialogDescription>
                 </DialogHeader>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="space-y-2">
                         <Label htmlFor="qr-code">
-                            Código:
+                            Chave de acesso ou URL do QR Code:
                         </Label>
                         <Input
                             id="qr-code"
-                            placeholder="Cole ou digite o código do QR Code aqui..."
+                            placeholder="Cole a chave de 44 dígitos ou a URL completa do QR Code..."
                             value={code}
                             onChange={(e) => setCode(e.target.value)}
                             disabled={loading}
                             className="font-mono text-sm"
                         />
                         <p className="text-xs text-muted-foreground">
-                            Insira o código completo que aparece na nota fiscal
+                            A URL do QR Code deve começar com http:// ou https://.
                         </p>
                     </div>
 

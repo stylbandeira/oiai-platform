@@ -116,22 +116,29 @@ class PernambucoNFCeProvider extends AbstractNFCeProvider
 
     private function extractQRCodeUrlFromDfeHtml(string $html, string $accessKey): ?string
     {
-        if (! preg_match(
-            '/<label>\s*QR-Code\s*<\/label>\s*<span[^>]*>\s*(https?:\/\/[^<\s]+)\s*<\/span>/iu',
+        // O portal SVRS alterou a estrutura HTML ao longo do tempo. Procure a
+        // URL de PE independentemente do elemento que a contém (label/span etc.).
+        $html = html_entity_decode($html, ENT_QUOTES | ENT_HTML5);
+        preg_match_all(
+            '/https?:\/\/nfce\.sefaz\.pe\.gov\.br\/[^\"\'<>\s]+/iu',
             $html,
             $matches,
-        )) {
-            return null;
+        );
+
+        foreach ($matches[0] ?? [] as $candidate) {
+            $url = rtrim($candidate, '.,;:)');
+            $host = strtolower(parse_url($url, PHP_URL_HOST) ?? '');
+            $query = parse_url($url, PHP_URL_QUERY) ?? '';
+
+            if (
+                $host === 'nfce.sefaz.pe.gov.br'
+                && preg_match('/(?:^|&)p='.preg_quote($accessKey, '/').'(?:\||%7C)/i', $query)
+            ) {
+                return preg_replace('/^http:/i', 'https:', $url);
+            }
         }
 
-        $url = html_entity_decode($matches[1], ENT_QUOTES | ENT_HTML5);
-        $host = strtolower(parse_url($url, PHP_URL_HOST) ?? '');
-
-        if ($host !== 'nfce.sefaz.pe.gov.br' || ! str_contains($url, $accessKey.'|')) {
-            return null;
-        }
-
-        return preg_replace('/^http:/i', 'https:', $url);
+        return null;
     }
 
     public function scrapeFromQRCode(string $qrData): array
